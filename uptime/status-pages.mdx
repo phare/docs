@@ -220,13 +220,13 @@ The number of subscribers is currently unlimited on any Phare plan at no extra c
 
 <Warning>Access control are only available with a Scale plan subscription</Warning>
 
-By default, status pages are publicly accessible. You can restrict access using three complementary control mechanisms.
+By default, status pages are publicly accessible. You can restrict access using four complementary control mechanisms.
 
 Multiple access controls can be activated to fit your needs, they are evaluated in order:
 
 1. If the visitor's IP is in the allowlist → access is granted
 2. If the URL includes a valid token query parameter → access is granted
-3. If a password is configured → the visitor is redirected to a login page
+3. If a password or Phare members is configured → the visitor is redirected to a login page
 
 ### IP allowlist
 
@@ -283,7 +283,27 @@ When a password is configured, visitors are prompted with a login screen before 
 <Frame>
     <img
         src="/images/uptime/status-pages/status-page-login.avif"
-        alt="Status page login screen"
+        alt="Status page login page with a password"
+    />
+</Frame>
+
+### Phare members
+
+<Frame>
+    <img
+        src="/images/uptime/status-pages/access-control-identity-provider.avif"
+        alt="Phare members access control"
+    />
+</Frame>
+
+<Tip>Phare members is the simplest option for your team, there is no password to share.</Tip>
+
+When enabled, the login page shows a **Continue with Phare** button. Members of your organization who can view the status page in Phare log in with their Phare account, and get access for 1h.
+
+<Frame>
+    <img
+        src="/images/uptime/status-pages/status-page-login-phare.avif"
+        alt="Status page login page with the Continue with Phare and Continue with password buttons"
     />
 </Frame>
 
