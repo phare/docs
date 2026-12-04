@@ -54,7 +54,7 @@ Phare gives you three modes to handle checks and alerts:
 When a maintenance window starts in **Pause** monitoring mode, Phare pauses all attached monitors and heartbeats for the duration of the window: monitors stop their checks, and heartbeats ignore their pings.
 
 - **Zero false alarms**: Nothing is checked, so no incidents are triggered and your uptime and SLA percentages remain untouched.
-- **Smart resume**: If a monitor or a heartbeat was *already* paused before the maintenance window started (for instance, a staging server you took down earlier), Phare remembers that state. When the maintenance window finishes, only the monitors and heartbeats that were active beforehand are resumed. Overlapping pause windows are also handled automatically.
+- **Smart resume**: If a monitor or a heartbeat was *already* paused before the maintenance window started (for instance, a staging server you took down earlier), Phare remembers that state. When the maintenance window finishes, only the monitors and heartbeats that were active beforehand are resumed. Overlapping pause windows are also handled automatically. A monitor or heartbeat whose resume would bring your usage above your quota and its free overage stays paused.
 
 <Tip>
     Use Pause monitoring for heavy-duty infrastructure work, database migrations, or server reboots where services will be completely unavailable.
