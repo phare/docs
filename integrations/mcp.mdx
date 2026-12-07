@@ -132,25 +132,33 @@ Select your application below for step-by-step instructions, with a link to its 
 
     <Accordion title="Cursor">
         <Steps>
-            <Step title="Add the MCP server">
-                Add the MCP server to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in your project:
+            <Step title="Add the plugin">
+                Open [Phare in the Cursor marketplace](https://cursor.com/marketplace/cursor/phare) and add it to Cursor, or run this command in the Cursor chat:
 
-                ```json
-                {
-                  "mcpServers": {
-                    "phare": {
-                      "url": "https://mcp.phare.io/mcp"
-                    }
-                  }
-                }
+                ```
+                /add-plugin phare
                 ```
             </Step>
             <Step title="Log in to Phare">
-                Restart Cursor, then open **Customize** > **MCPs** in the sidebar to log in to Phare and [approve the connection](#approving-the-connection).
+                Log in to Phare when Cursor asks you to, and [approve the connection](#approving-the-connection).
             </Step>
         </Steps>
 
-        Check out the [Cursor documentation](https://cursor.com/docs/mcp) for more details.
+        The plugin requires Cursor 3.13 or later. On an earlier version, add the MCP server to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in your project:
+
+        ```json
+        {
+          "mcpServers": {
+            "phare": {
+              "url": "https://mcp.phare.io/mcp"
+            }
+          }
+        }
+        ```
+
+        Then restart Cursor and open **Customize** > **MCPs** in the sidebar to log in to Phare.
+
+        Check out the [Cursor documentation](https://cursor.com/docs/plugins) for more details.
     </Accordion>
 
     <Accordion title="VS Code">
