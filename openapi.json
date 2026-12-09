@@ -6584,7 +6584,7 @@
                                                                             "null"
                                                                         ],
                                                                         "example": "Hello, World!",
-                                                                        "maxLength": 500
+                                                                        "maxLength": 2048
                                                                     },
                                                                     "follow_redirects": {
                                                                         "description": "Follow redirects",
@@ -7051,7 +7051,7 @@
                                                             "null"
                                                         ],
                                                         "example": "Hello, World!",
-                                                        "maxLength": 500
+                                                        "maxLength": 2048
                                                     },
                                                     "follow_redirects": {
                                                         "description": "Follow redirects",
@@ -7492,7 +7492,7 @@
                                                                 "null"
                                                             ],
                                                             "example": "Hello, World!",
-                                                            "maxLength": 500
+                                                            "maxLength": 2048
                                                         },
                                                         "follow_redirects": {
                                                             "description": "Follow redirects",
@@ -8006,7 +8006,7 @@
                                                                 "null"
                                                             ],
                                                             "example": "Hello, World!",
-                                                            "maxLength": 500
+                                                            "maxLength": 2048
                                                         },
                                                         "follow_redirects": {
                                                             "description": "Follow redirects",
@@ -8480,7 +8480,7 @@
                                                             "null"
                                                         ],
                                                         "example": "Hello, World!",
-                                                        "maxLength": 500
+                                                        "maxLength": 2048
                                                     },
                                                     "follow_redirects": {
                                                         "description": "Follow redirects",
@@ -8915,7 +8915,7 @@
                                                                 "null"
                                                             ],
                                                             "example": "Hello, World!",
-                                                            "maxLength": 500
+                                                            "maxLength": 2048
                                                         },
                                                         "follow_redirects": {
                                                             "description": "Follow redirects",
