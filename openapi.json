@@ -5250,24 +5250,13 @@
                     "Maintenance Windows"
                 ],
                 "summary": "List maintenance windows",
-                "description": "Get a paginated list of the maintenance windows of the project, newest first. Filter them by state, monitor, status page or tag.\n\nRequires the `maintenance_windows:read` permission.",
+                "description": "Get a paginated list of the maintenance windows of the project, newest first. Filter them by state, monitor or tag.\n\nRequires the `maintenance_windows:read` permission.",
                 "operationId": "getUptimeMaintenanceWindows",
                 "parameters": [
                     {
                         "name": "monitor_id",
                         "in": "query",
                         "description": "Filter maintenance windows by monitor ID. Can be specified multiple times to filter by multiple monitor IDs.",
-                        "required": false,
-                        "style": "form",
-                        "explode": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "name": "status_page_id",
-                        "in": "query",
-                        "description": "Filter maintenance windows by status page ID. Can be specified multiple times to filter by multiple status page IDs.",
                         "required": false,
                         "style": "form",
                         "explode": true,
@@ -5391,7 +5380,7 @@
                                                         "maxItems": 100
                                                     },
                                                     "status_pages": {
-                                                        "description": "List of status page IDs linked to the maintenance window",
+                                                        "description": "List of status page IDs that also show the maintenance window. Status pages showing one of its monitors or heartbeats show it without being listed.",
                                                         "type": [
                                                             "array",
                                                             "null"
@@ -5473,7 +5462,7 @@
                     "Maintenance Windows"
                 ],
                 "summary": "Create a maintenance window",
-                "description": "Schedule a maintenance window for monitors and heartbeats of the project, shown right away on the linked status pages. It starts at `starts_at` and ends at `ends_at` on its own, and its `monitoring_mode` sets what happens to the monitors and heartbeats meanwhile: `pause` pauses them, `mute` keeps checking them without incident alerts, `normal` only announces the maintenance.\n\nRequires the `maintenance_windows:write` permission.",
+                "description": "Schedule a maintenance window for monitors and heartbeats of the project, shown right away on the status pages showing one of its monitors or heartbeats and on the ones in `status_pages`. It starts at `starts_at` and ends at `ends_at` on its own, and its `monitoring_mode` sets what happens to the monitors and heartbeats meanwhile: `pause` pauses them, `mute` keeps checking them without incident alerts, `normal` only announces the maintenance.\n\nRequires the `maintenance_windows:write` permission.",
                 "operationId": "createUptimeMaintenanceWindow",
                 "requestBody": {
                     "description": "Maintenance window request",
@@ -5540,7 +5529,7 @@
                                         "maxItems": 100
                                     },
                                     "status_pages": {
-                                        "description": "List of status page IDs linked to the maintenance window",
+                                        "description": "List of status page IDs that also show the maintenance window. Status pages showing one of its monitors or heartbeats show it without being listed.",
                                         "type": [
                                             "array",
                                             "null"
@@ -5658,7 +5647,7 @@
                                             "maxItems": 100
                                         },
                                         "status_pages": {
-                                            "description": "List of status page IDs linked to the maintenance window",
+                                            "description": "List of status page IDs that also show the maintenance window. Status pages showing one of its monitors or heartbeats show it without being listed.",
                                             "type": [
                                                 "array",
                                                 "null"
@@ -5838,7 +5827,7 @@
                                             "maxItems": 100
                                         },
                                         "status_pages": {
-                                            "description": "List of status page IDs linked to the maintenance window",
+                                            "description": "List of status page IDs that also show the maintenance window. Status pages showing one of its monitors or heartbeats show it without being listed.",
                                             "type": [
                                                 "array",
                                                 "null"
@@ -5994,7 +5983,7 @@
                                         "maxItems": 100
                                     },
                                     "status_pages": {
-                                        "description": "List of status page IDs linked to the maintenance window",
+                                        "description": "List of status page IDs that also show the maintenance window. Status pages showing one of its monitors or heartbeats show it without being listed.",
                                         "type": [
                                             "array",
                                             "null"
@@ -6106,7 +6095,7 @@
                                             "maxItems": 100
                                         },
                                         "status_pages": {
-                                            "description": "List of status page IDs linked to the maintenance window",
+                                            "description": "List of status page IDs that also show the maintenance window. Status pages showing one of its monitors or heartbeats show it without being listed.",
                                             "type": [
                                                 "array",
                                                 "null"
@@ -6377,7 +6366,7 @@
                                             "maxItems": 100
                                         },
                                         "status_pages": {
-                                            "description": "List of status page IDs linked to the maintenance window",
+                                            "description": "List of status page IDs that also show the maintenance window. Status pages showing one of its monitors or heartbeats show it without being listed.",
                                             "type": [
                                                 "array",
                                                 "null"
@@ -14208,7 +14197,7 @@
                     "Status Pages"
                 ],
                 "summary": "Get a status page current status",
-                "description": "Get what a status page shows right now: the impact of its active incidents or maintenance, its availability over its timeframe, the status of each component and its published active incidents.\n\nRequires the `status_pages:read` permission.",
+                "description": "Get what a status page shows right now: the impact of its active incidents or maintenance, its availability over its timeframe, the status of each component, its published active incidents and its in-progress and scheduled maintenance windows.\n\nRequires the `status_pages:read` permission.",
                 "operationId": "getUptimeStatusPageCurrentStatus",
                 "parameters": [
                     {
@@ -14237,7 +14226,7 @@
                                     "properties": {
                                         "current_incident_impact": {
                                             "$ref": "#/components/schemas/Uptime.Incident.ImpactEnum",
-                                            "description": "Highest impact of all the active incidents linked to the status page, `maintenance` if there is no active incident and a maintenance window linked to the status page is in progress"
+                                            "description": "Highest impact of all the active incidents linked to the status page, `maintenance` if there is no active incident and a maintenance window shown on the status page is in progress"
                                         },
                                         "availability": {
                                             "description": "Average availability of all associated monitors and heartbeats over the status page timeframe (30, 60 or 90 days), in percents",
@@ -14438,6 +14427,40 @@
                                                         "type": "object"
                                                     }
                                                 ]
+                                            }
+                                        },
+                                        "active_maintenance_windows": {
+                                            "description": "In-progress and scheduled maintenance windows shown on the status page, in progress first, then by start date",
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "title": {
+                                                        "description": "Maintenance window title",
+                                                        "type": "string",
+                                                        "example": "Database upgrade",
+                                                        "maxLength": 250,
+                                                        "minLength": 1
+                                                    },
+                                                    "state": {
+                                                        "$ref": "#/components/schemas/Uptime.MaintenanceWindow.StateEnum",
+                                                        "description": "Maintenance window state, `in_progress` or `scheduled`"
+                                                    },
+                                                    "starts_at": {
+                                                        "description": "Date and time when the maintenance window starts",
+                                                        "type": "string",
+                                                        "format": "date-time"
+                                                    },
+                                                    "ends_at": {
+                                                        "description": "Date and time when the maintenance window ends",
+                                                        "type": "string",
+                                                        "format": "date-time"
+                                                    }
+                                                },
+                                                "type": "object"
                                             }
                                         }
                                     }
