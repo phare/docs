@@ -5,6 +5,18 @@ description: "Follow the updates and improvements made to the Phare platform in 
 rss: true
 ---
 
+<Update label="Dec 26, 2026" id="status-pages-markdown-and-json" tags={["Status pages"]} rss={{ title: "Status pages in Markdown and JSON", date: "2026-12-26" }}>
+    ## Status pages in Markdown and JSON
+
+    Every status page is now available in Markdown, so AI agents can read it without parsing HTML when someone asks "is Example down?". Add `/index.md` to the URL of your status page, or `.md` to the URL of an incident or maintenance window. Agents can also find these versions on their own, from the `<link rel="alternate">` metadata and the `Link` header of the HTML pages.
+
+    The current status is also available in JSON at `/index.json`, for scripting and automation.
+
+    There is nothing to enable, and private status pages keep the same access control.
+
+    Check out the [status pages documentation](/uptime/status-pages#markdown-for-ai-agents) for more details.
+</Update>
+
 <Update label="Dec 13, 2026" id="incident-ai-is-now-unlimited" tags={["Incidents"]} rss={{ title: "Incident AI is now unlimited", date: "2026-12-13" }}>
     ## Incident AI is now unlimited
 
