@@ -216,6 +216,26 @@ Your users can subscribe to the standard RSS/ATOM feeds using:
 
 The number of subscribers is currently unlimited on any Phare plan at no extra cost.
 
+## Markdown for AI agents
+
+AI assistants can read your status page to answer questions like "is Example down?". Every status page is also available in Markdown, which is more efficient than HTML.
+
+| Page               | Markdown URL                                    |
+| :----------------- | :---------------------------------------------- |
+| Status page        | `https://status.example.com/index.md`           |
+| Incident           | `https://status.example.com/incidents/123.md`   |
+| Maintenance window | `https://status.example.com/maintenance/123.md` |
+
+The same URLs work on your `*.status.phare.io` domain.
+
+The HTML pages link to their Markdown version, so AI agents can find it on their own. Search engines are asked not to index the Markdown pages, your regular status page stays the one in search results.
+
+Private status pages stay private: the Markdown pages follow the same [access control](#access-control) as the rest of the status page.
+
+### JSON
+
+The current status is also available in JSON for scripts and tools, at `https://status.example.com/index.json`. The format is close to the Atlassian Statuspage API.
+
 ## Access control
 
 <Warning>Access control are only available with a Scale plan subscription</Warning>
