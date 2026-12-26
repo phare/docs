@@ -8,9 +8,9 @@ rss: true
 <Update label="Dec 27, 2026" id="status-pages-markdown-and-json" tags={["Status pages"]} rss={{ title: "Status pages in Markdown and JSON", date: "2026-12-27" }}>
     ## Status pages in Markdown and JSON
 
-    Every status page is now available in Markdown, so AI agents can read it without parsing HTML when someone asks "is Example down?". Add `/index.md` to the URL of your status page, or `.md` to the URL of an incident or maintenance window. Agents can also find these versions on their own, from a link in the HTML pages.
+    Every status page is now available in Markdown, so AI agents can read it without parsing HTML when someone asks "is Example down?". Add `/index.md` to the URL of your status page, or `.md` to the URL of an incident or maintenance window. Agents can also find these versions on their own, from the `<link rel="alternate">` metadata and the `Link` header of the HTML pages.
 
-    The current status is also available in JSON at `/index.json`, for your scripts and tools.
+    The current status is also available in JSON at `/index.json`, for scripting and automation.
 
     There is nothing to enable, and private status pages keep the same access control.
 
